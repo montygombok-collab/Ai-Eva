@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071b2b">
+<title>ASK | Zain SDN</title>
+<style>
+:root{--bg:#071b2b;--panel:#102b3d;--accent:#00c98d;--text:#f4fbff;--muted:#a9bfca;}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 50% 0%,#16465a 0,#071b2b 55%);font-family:Tahoma,Arial,sans-serif;color:var(--text)}
+.wrap{width:min(100%,480px)}
+.brand{text-align:center;margin-bottom:22px}
+.logo{width:64px;height:64px;margin:0 auto 12px;border-radius:20px;background:linear-gradient(135deg,#00d69a,#008fbd);display:grid;place-items:center;font-size:25px;font-weight:900;color:#062333;box-shadow:0 12px 35px #00c98d33}
+h1{font-size:27px;margin:0;letter-spacing:1px} .sub{color:var(--muted);font-size:13px;margin-top:7px}
+.card{background:#102b3deF;border:1px solid #ffffff18;border-radius:24px;padding:26px;box-shadow:0 22px 70px #0005}
+h2{font-size:19px;margin:0 0 8px} .hint{font-size:13px;color:var(--muted);margin:0 0 22px;line-height:1.8}
+label{display:block;font-size:14px;margin-bottom:9px}
+input{width:100%;height:55px;border-radius:13px;border:1px solid #ffffff28;background:#071b2b;color:white;padding:0 15px;font-size:18px;outline:none;direction:ltr;text-align:center}
+input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #00c98d20}
+button{width:100%;height:54px;margin-top:14px;border:0;border-radius:13px;background:var(--accent);color:#04291f;font-size:16px;font-weight:800;cursor:pointer}
+button:hover{filter:brightness(1.06)} button:active{transform:scale(.99)}
+.result{display:none;margin-top:18px;padding:17px;border-radius:14px;text-align:center;line-height:1.8;font-weight:700}
+.pending{display:block;background:#ffb02018;border:1px solid #ffb02066;color:#ffd58a}
+.active{display:block;background:#00c98d18;border:1px solid #00c98d66;color:#8fffd3}
+.result small{display:block;font-size:12px;font-weight:400;opacity:.85}
+footer{text-align:center;color:#7894a3;font-size:11px;margin-top:18px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="brand">
+    <div class="logo">ASK</div>
+    <h1>ASK <span style="color:#00d69a">Zain SDN</span></h1>
+    <div class="sub">نظام التحقق من حالة السيريال</div>
+  </header>
+  <section class="card">
+    <h2>فحص السيريال</h2>
+    <p class="hint">أدخل رقم السيريال في الخانة أدناه، ثم اضغط على زر الفحص لمعرفة الحالة.</p>
+    <form id="checker">
+      <label for="serial">رقم السيريال</label>
+      <input id="serial" name="serial" type="text" inputmode="numeric" autocomplete="off" placeholder="أدخل رقم السيريال" required>
+      <button type="submit">فحص السيريال</button>
+    </form>
+    <div id="result" class="result" role="status" aria-live="polite"></div>
+  </section>
+  <footer>ASK • Zain SDN</footer>
+</main>
+<script>
+const registeredSerials = new Set(["100467875250", "100467875251", "100467875252", "100467875253", "100467875254", "100467875255", "100467875256", "100467875257", "100467875258", "100467875259", "100467875260", "100467875261", "100467875262", "100467875263", "100467875264", "100467875265", "100467875266", "100467875267", "100467875268", "100467875269", "100467875270", "100467875271", "100467875272", "100467875273", "100467875274", "100467875275", "100467875276", "100467875277", "100467875278", "100467875279", "100467875280", "100467875281", "100467875282", "100467875283", "100467875284", "100467875285", "100467875286", "100467875287", "100467875288", "100467875289", "100467875290", "100467875291", "100467875292", "100467875293", "100467875294", "100467875295", "100467875296", "100467875297", "100467875298", "100467875299", "100467875300", "100467875301", "100467875302", "100467875303", "100467875304", "100467875305", "100467875306", "100467875307", "100467875308", "100467875309", "100467875310", "100467875311", "100467875312", "100467875313", "100467875314", "100467875315", "100467875316", "100467875317", "100467875318", "100467875319", "100467875320", "100467875321", "100467875322", "100467875323", "100467875324", "100467875325", "100467875326", "100467875327", "100467875328", "100467875329", "100467875330", "100467875331", "100467875332", "100467875333", "100467875334", "100467875335", "100467875336", "100467875337", "100467875338", "100467875339", "100467875340", "100467875341", "100467875342", "100467875343", "100467875344", "100467875345", "100467875346", "100467875347", "100467875348", "100467875349", "100467875350", "100467875351", "100467875352", "100467875353", "100467875354", "100467875355", "100467875356", "100467875357", "100467875358", "100467875359", "100467875360", "100467875361", "100467875362", "100467875363", "100467875364", "100467875365", "100467875366", "100467875367", "100467875368", "100467875369", "100467875370", "100467875371", "100467875372", "100467875373", "100467875374", "100467875375", "100467875376", "100467875377", "100467875378", "100467875379", "100467875380", "100467875381", "100467875382", "100467875383", "100467875384", "100467875385", "100467875386", "100467875387", "100467875388", "100467875389", "100467875390", "100467875391", "100467875392", "100467875393", "100467875394", "100467875395", "100467875396", "100467875397", "100467875398", "100467875399", "100467875400", "100467875401", "100467875402", "100467875403", "100467875404", "100467875405", "100467875406", "100467875407", "100467875408", "100467875409", "100467875410", "100467875411", "100467875412", "100467875413", "100467875414", "100467875415", "100467875416", "100467875417", "100467875418", "100467875419", "100467875420", "100467875421", "100467875422", "100467875423", "100467875424", "100467875425", "100467875426", "100467875427", "100467875428", "100467875429", "100467875430", "100467875431", "100467875432", "100467875433", "100467875434", "100467875435", "100467875436", "100467875437", "100467875438", "100467875439", "100467875440", "100467875441", "100467875442", "100467875443", "100467875444", "100467875445", "100467875446", "100467875447", "100467875448", "100467875449", "100467875450", "100467875451", "100467875452", "100467875453", "100467875454", "100467875455", "100467875456", "100467875457", "100467875458", "100467875459", "100467875460", "100467875461", "100467875462", "100467875463", "100467875464", "100467875465", "100467875466", "100467875467", "100467875468", "100467875469", "100467875470", "100467875471", "100467875472", "100467875473", "100467875474", "100467875475", "100467875476", "100467875477", "100467875478", "100467875479", "100467875480", "100467875481", "100467875482", "100467875483", "100467875484", "100467875485", "100467875486", "100467875487", "100467875488", "100467875489", "100467875490", "100467875491", "100467875492", "100467875493", "100467875494", "100467875495", "100467875496", "100467875497", "100467875498", "100467875499"]);
+const form = document.getElementById('checker');
+const input = document.getElementById('serial');
+const result = document.getElementById('result');
+form.addEventListener('submit', function(event) {
+  event.preventDefault();
+  const serial = input.value.trim();
+  if (!serial) return;
+  if (registeredSerials.has(serial)) {
+    result.className = 'result pending';
+    result.innerHTML = 'جاري التنشيط، يرجى الانتظار 8 ساعات<small>تم العثور على السيريال في قاعدة البيانات</small>';
+  } else {
+    result.className = 'result active';
+    result.innerHTML = 'منشط حالياً – Zain SDN<small>لا توجد بيانات انتظار مسجلة لهذا السيريال</small>';
+  }
+});
+</script>
+</body>
+</html>
